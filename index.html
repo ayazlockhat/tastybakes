@@ -1,216 +1,955 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root-prefix="">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="styles.css" />
+    <meta
+      name="description"
+      content="Tasty Bakes by Mehar — George Brown Certified Cake Designer in Brampton, ON. Handcrafted custom cakes, artisan cupcakes, royal icing cookies, and specialty treats made to order."
+    />
+    <meta property="og:title" content="Tasty Bakes | Custom Home Bakery in Brampton, ON" />
+    <meta
+      property="og:description"
+      content="Homemade custom cakes, cupcakes, decorated cookies, and specialty treats by Mehar, a George Brown Certified Cake Designer."
+    />
+    <meta property="og:image" content="img/test.jpg" />
     <link rel="icon" href="img/tabLogo.jpg" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       rel="stylesheet"
     />
-    <title>Tasty Bakes</title>
+    <link rel="stylesheet" href="styles.css" />
+    <title>Tasty Bakes | Custom Cakes &amp; Homemade Treats in Brampton</title>
   </head>
   <body>
-    <!-- Header -->
-    <div class="header">
-      <div class="headerTitle">
-        <a href="#home">
-          <img src="img/headerLogo.png" alt="Tasty Bakes" class="headerLogo" />
+    <!-- Sticky Navigation Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="#home" class="brand-link" aria-label="Tasty Bakes Home">
+          <img
+            src="img/headerLogo.png"
+            alt="Tasty Bakes"
+            class="brand-logo"
+          />
         </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="#gallery">Gallery</a></li>
+            <li><a class="nav-link" href="#flavours">Flavours</a></li>
+            <li><a class="nav-link" href="#about">About</a></li>
+            <li><a class="nav-link" href="#contact">Contact</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <div class="nav-socials" aria-label="Social Media">
+              <a
+                href="https://www.instagram.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-btn"
+                aria-label="Tasty Bakes on Instagram"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-btn"
+                aria-label="Tasty Bakes on Facebook"
+              >
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </div>
+            <a
+              href="Pages/Order/order.html"
+              class="btn btn--primary btn--sm"
+              id="headerOrderBtn"
+            >
+              Order Now
+            </a>
+          </div>
+        </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
       </div>
-      <div class="headerLinksContainer">
-        <div class="headerLinks">
-          <a class="link" href="#gallery">Gallery</a>
-          <a class="link" href="#about">About</a>
-          <a class="link" href="#contact">Contact</a>
-        </div>
-        <div class="socialLinks">
+    </header>
+
+    <!-- Mobile Drawer & Backdrop -->
+    <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+    <nav
+      class="mobile-drawer"
+      id="mobileDrawer"
+      aria-label="Mobile Navigation"
+      aria-hidden="true"
+    >
+      <ul class="mobile-nav-list">
+        <li>
+          <a class="mobile-nav-link" href="#gallery">
+            <span>Gallery</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="#flavours">
+            <span>Flavours &amp; Process</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="#about">
+            <span>About Mehar</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="#contact">
+            <span>Contact</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="Pages/Order/order.html" class="btn btn--primary">
+          Start a Custom Order <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+        </a>
+        <div class="mobile-socials">
           <a
             href="https://www.instagram.com/tastybakes.ca/"
             target="_blank"
-            class="social-link"
-            ><i class="fa-brands fa-instagram"></i
-          ></a>
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="Tasty Bakes on Instagram"
+          >
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+          </a>
           <a
             href="https://www.facebook.com/tastybakes.ca/"
             target="_blank"
-            class="social-link"
-            ><i class="fa-brands fa-facebook"></i>
+            rel="noopener noreferrer"
+            class="icon-btn"
+            aria-label="Tasty Bakes on Facebook"
+          >
+            <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
           </a>
         </div>
       </div>
-    </div>
+    </nav>
 
-    <!-- Home/Welcome Page -->
-    <div class="homePage">
-      <div class="homeContentLeft">
-        <span>Welcome To Tasty Bakes</span>
-        <p>
-          Homemade baked goods that bring your biggest ideas to a tasty
-          realization. Unique and Tasty bakes by Mehar, a George Brown Certified
-          Cake Designer.
-        </p>
-        <div class="buttons">
-          <a href="/Pages/Order/order.html" class="orderButton">Order Now</a>
-          <a href="#gallery" class="galleryButton">View Gallery</a>
+    <main>
+      <!-- Hero Section -->
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-eyebrow">Brampton Home Bakery &bull; Est. by Mehar</p>
+            <h1 class="hero-title">
+              Handcrafted cakes &amp; <em>sweet creations</em> made to order.
+            </h1>
+            <p class="hero-description">
+              Homemade baked goods that bring your biggest ideas to a tasty
+              realization. Unique and delicious cakes, cupcakes, cookies, and
+              treats crafted by Mehar, a George Brown Certified Cake Designer.
+            </p>
+            <div class="hero-actions">
+              <a
+                href="Pages/Order/order.html"
+                class="btn btn--primary"
+                id="heroOrderBtn"
+              >
+                Order Custom Bake
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a
+                href="#gallery"
+                class="btn btn--secondary"
+                id="heroGalleryBtn"
+              >
+                Explore Gallery
+              </a>
+            </div>
+
+            <div class="hero-meta">
+              <span class="hero-meta-item">
+                <i class="fa-solid fa-award" aria-hidden="true"></i>
+                George Brown Certified
+              </span>
+              <span class="hero-meta-item">
+                <i class="fa-solid fa-heart" aria-hidden="true"></i>
+                Baked Fresh From Scratch
+              </span>
+              <span class="hero-meta-item">
+                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                Pickup in Brampton, ON
+              </span>
+            </div>
+          </div>
+
+          <div class="hero-visual">
+            <div class="hero-frame">
+              <img
+                src="img/test.jpg"
+                alt="Signature Tasty Bakes Giant Ferrero Rocher chocolate hazelnut creation"
+                class="hero-image"
+              />
+            </div>
+            <a
+              href="Pages/Gallery/cookies.html"
+              class="hero-inset-card"
+              aria-label="View Decorated Cookies Gallery"
+            >
+              <img
+                src="img/test2.jpg"
+                alt="Hand-decorated royal blue Eid Mubarak sugar cookies"
+                class="hero-inset-thumb"
+              />
+              <div>
+                <p class="hero-inset-title">Custom Sets &amp; Gifting</p>
+                <p class="hero-inset-sub">
+                  Bespoke designs for birthdays, Eid, weddings &amp; more
+                </p>
+              </div>
+            </a>
+          </div>
         </div>
+      </section>
+
+      <!-- Subtle Wave Transition -->
+      <div class="wave-divider" aria-hidden="true">
+        <svg
+          preserveAspectRatio="none"
+          viewBox="0 0 1200 120"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <defs>
+            <linearGradient id="heroWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fffcf3" />
+              <stop offset="56%" stop-color="#fcf0f2" />
+              <stop offset="100%" stop-color="#fae5ec" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z"
+            opacity=".3"
+            fill="url(#heroWaveGrad)"
+          />
+          <path
+            d="M0 0v5.63C149.93 59 314.09 71.32 475.83 42.57c43-7.64 84.23-20.12 127.61-26.46 59-8.63 112.48 12.24 165.56 35.4C827.93 77.22 886 95.24 951.2 90c86.53-7 172.46-45.71 248.8-84.81V0z"
+            fill="url(#heroWaveGrad)"
+          />
+        </svg>
       </div>
 
-      <div class="homeContentRight">
-        <img src="img/test.jpg" alt="Example Cake" />
-      </div>
-    </div>
+      <!-- Gallery Categories Section -->
+      <section class="section" id="gallery">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Portfolio Collections</span>
+            <h2 class="section-title">Explore by <em>Category</em></h2>
+            <p class="section-subtitle">
+              Browse our four signature collections to gather inspiration for
+              your upcoming celebration or custom gift box.
+            </p>
+          </div>
 
-    <!-- Seperator -->
-    <div style="overflow: hidden">
-      <svg
-        preserveAspectRatio="none"
-        viewBox="0 0 1200 120"
-        xmlns="http://www.w3.org/2000/svg"
-        style="width: 116%; height: 77px"
-      >
-        <defs>
-          <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color: rgba(254, 251, 234, 1)" />
-            <stop offset="55%" style="stop-color: rgba(255, 219, 224, 1)" />
-            <stop offset="95%" style="stop-color: rgba(255, 205, 228, 1)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z"
-          opacity=".25"
-          fill="url(#waveGradient)"
-        />
-        <path
-          d="M0 0v15.81c13 21.11 27.64 41.05 47.69 56.24C99.41 111.27 165 111 224.58 91.58c31.15-10.15 60.09-26.07 89.67-39.8 40.92-19 84.73-46 130.83-49.67 36.26-2.85 70.9 9.42 98.6 31.56 31.77 25.39 62.32 62 103.63 73 40.44 10.79 81.35-6.69 119.13-24.28s75.16-39 116.92-43.05c59.73-5.85 113.28 22.88 168.9 38.84 30.2 8.66 59 6.17 87.09-7.5 22.43-10.89 48-26.93 60.65-49.24V0z"
-          opacity=".5"
-          fill="url(#waveGradient)"
-        />
-        <path
-          d="M0 0v5.63C149.93 59 314.09 71.32 475.83 42.57c43-7.64 84.23-20.12 127.61-26.46 59-8.63 112.48 12.24 165.56 35.4C827.93 77.22 886 95.24 951.2 90c86.53-7 172.46-45.71 248.8-84.81V0z"
-          fill="url(#waveGradient)"
-        />
-      </svg>
-    </div>
+          <div class="category-grid reveal">
+            <a
+              href="Pages/Gallery/cakes.html"
+              class="category-card"
+              id="catCakes"
+            >
+              <div class="category-media">
+                <img src="img/cakes.png" alt="Custom Cakes Gallery" loading="lazy" />
+              </div>
+              <div class="category-body">
+                <div class="category-title-row">
+                  <h3 class="category-title">Cakes</h3>
+                  <span class="category-arrow" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </span>
+                </div>
+                <p class="category-desc">
+                  Tiered, drip &amp; custom buttercream cakes tailored to your theme.
+                </p>
+              </div>
+            </a>
 
-    <!-- Gallery Section -->
-    <div class="gallery" id="gallery" href="#gallery">
-      <h1 class="page-title">
-        <span class="pageText">Gallery</span>
-      </h1>
-      <div class="gallery-container">
-        <a href="/Pages/Gallery/cakes.html" class="gallery-item">
-          <img src="img/cakes.png" alt="Square 1" />
-        </a>
-        <a href="/Pages/Gallery/cupcakes.html" class="gallery-item">
-          <img src="img/cupcakes.png" alt="Square 2" />
-        </a>
-        <a href="/Pages/Gallery/cookies.html" class="gallery-item">
-          <img src="img/cookies.png" alt="Square 3" />
-        </a>
-        <a href="/Pages/Gallery/more.html" class="gallery-item">
-          <img src="img/more.png" alt="Square 4" />
-        </a>
-      </div>
-    </div>
+            <a
+              href="Pages/Gallery/cupcakes.html"
+              class="category-card"
+              id="catCupcakes"
+            >
+              <div class="category-media">
+                <img src="img/cupcakes.png" alt="Artisan Cupcakes Gallery" loading="lazy" />
+              </div>
+              <div class="category-body">
+                <div class="category-title-row">
+                  <h3 class="category-title">Cupcakes</h3>
+                  <span class="category-arrow" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </span>
+                </div>
+                <p class="category-desc">
+                  Hand-piped buttercream swirls and custom fondant-topped boxes.
+                </p>
+              </div>
+            </a>
 
-    <!-- About Section -->
-    <div class="about" id="about" href="#about">
-      <h1 class="page-title">
-        <span class="pageText">About Me</span>
-      </h1>
-      <div class="about-container">
-        <div class="about-text-container">
-          <div class="about-me-text">
-            <span>Who am I?</span>
+            <a
+              href="Pages/Gallery/cookies.html"
+              class="category-card"
+              id="catCookies"
+            >
+              <div class="category-media">
+                <img src="img/cookies.png" alt="Decorated Cookies Gallery" loading="lazy" />
+              </div>
+              <div class="category-body">
+                <div class="category-title-row">
+                  <h3 class="category-title">Cookies</h3>
+                  <span class="category-arrow" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </span>
+                </div>
+                <p class="category-desc">
+                  Embossed &amp; royal icing decorated shortbread for any occasion.
+                </p>
+              </div>
+            </a>
+
+            <a
+              href="Pages/Gallery/more.html"
+              class="category-card"
+              id="catMore"
+            >
+              <div class="category-media">
+                <img src="img/more.png" alt="Specialty Treats Gallery" loading="lazy" />
+              </div>
+              <div class="category-body">
+                <div class="category-title-row">
+                  <h3 class="category-title">More Treats</h3>
+                  <span class="category-arrow" aria-hidden="true">
+                    <i class="fa-solid fa-arrow-right"></i>
+                  </span>
+                </div>
+                <p class="category-desc">
+                  Chocolate truffle bombs, stuffed Medjool dates &amp; gift assortments.
+                </p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reactive Featured Portfolio Showcase -->
+      <section class="section section--cream" id="showcase">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Recent Highlights</span>
+            <h2 class="section-title">Featured <em>Creations</em></h2>
+            <p class="section-subtitle">
+              Filter by category and click any piece to view details or request
+              a similar custom design.
+            </p>
+          </div>
+
+          <div
+            class="filter-tabs reveal"
+            id="showcaseFilterTabs"
+            role="tablist"
+            aria-label="Filter featured creations"
+          >
+            <button
+              type="button"
+              class="filter-tab is-active"
+              data-filter="all"
+              role="tab"
+              aria-selected="true"
+            >
+              Featured
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              data-filter="cakes"
+              role="tab"
+              aria-selected="false"
+            >
+              Cakes
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              data-filter="cupcakes"
+              role="tab"
+              aria-selected="false"
+            >
+              Cupcakes
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              data-filter="cookies"
+              role="tab"
+              aria-selected="false"
+            >
+              Cookies
+            </button>
+            <button
+              type="button"
+              class="filter-tab"
+              data-filter="more"
+              role="tab"
+              aria-selected="false"
+            >
+              Specialty Treats
+            </button>
+          </div>
+
+          <div class="featured-grid reveal" id="featuredShowcaseGrid"></div>
+
+          <div class="section-cta-row reveal">
+            <a href="Pages/Order/order.html" class="btn btn--primary">
+              Request a Custom Quote
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </a>
+            <a
+              href="https://www.instagram.com/tastybakes.ca/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--secondary"
+            >
+              <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              See More on Instagram
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- How Ordering Works & Flavour Menu -->
+      <section class="section section--blush" id="flavours">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Custom Orders Made Simple</span>
+            <h2 class="section-title">How It <em>Works</em></h2>
+            <p class="section-subtitle">
+              Every cake and treat box is made fresh to order. Here's how we go
+              from your inspiration to pickup day.
+            </p>
+          </div>
+
+          <div class="process-grid reveal">
+            <article class="process-step">
+              <span class="step-number">01</span>
+              <h3 class="step-title">Share Your Vision</h3>
+              <p class="step-desc">
+                Fill out our quick custom order inquiry form with your occasion,
+                serving size, preferred flavours, budget, and target date.
+              </p>
+            </article>
+
+            <article class="process-step">
+              <span class="step-number">02</span>
+              <h3 class="step-title">Design &amp; Quote</h3>
+              <p class="step-desc">
+                We review every submission personally and reply within 1 to 4
+                business days to finalize design details and confirm pricing.
+              </p>
+            </article>
+
+            <article class="process-step">
+              <span class="step-number">03</span>
+              <h3 class="step-title">Freshly Baked &amp; Ready</h3>
+              <p class="step-desc">
+                Your order is baked fresh from scratch and ready for convenient
+                local pickup in Brampton, ON right on time for your event.
+              </p>
+            </article>
+          </div>
+
+          <!-- Popular Flavour Menu -->
+          <div class="flavour-menu reveal">
+            <div class="flavour-menu-header">
+              <div>
+                <span class="section-kicker">Tasting Menu</span>
+                <h3>Popular Flavours &amp; Pairings</h3>
+              </div>
+              <a href="Pages/Order/order.html" class="btn btn--teal btn--sm">
+                Build Your Custom Order
+                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+            </div>
+
+            <div class="flavour-columns">
+              <div>
+                <h4 class="flavour-group-title">Signature Cake Sponges</h4>
+                <ul class="flavour-list">
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Rich Chocolate Fudge</div>
+                      <div class="flavour-note">
+                        Moist dark cocoa sponge with whipped chocolate ganache
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Rich%20Chocolate%20Fudge"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Chocolate Hazelnut (Ferrero Style)</div>
+                      <div class="flavour-note">
+                        Cocoa layers, roasted hazelnut crunch &amp; Nutella cream
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Chocolate%20Hazelnut"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Classic Vanilla Bean</div>
+                      <div class="flavour-note">
+                        Fragrant vanilla sponge with silky Swiss buttercream
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Classic%20Vanilla%20Bean"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Red Velvet Cream Cheese</div>
+                      <div class="flavour-note">
+                        Tender cocoa-kissed crimson sponge with cream cheese frosting
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Red%20Velvet%20Cream%20Cheese"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Pistachio Rosewater</div>
+                      <div class="flavour-note">
+                        Roasted pistachio sponge with subtle rose buttercream
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Pistachio%20Rosewater"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h4 class="flavour-group-title">Fillings &amp; Frostings</h4>
+                <ul class="flavour-list">
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Berry Compote &amp; Mascarpone</div>
+                      <div class="flavour-note">
+                        Bright strawberry or raspberry preserve with light cream
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Vanilla%20with%20Berry%20Compote"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Salted Caramel &amp; Biscoff</div>
+                      <div class="flavour-note">
+                        Warm caramel drizzle paired with spiced cookie buttercream
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Salted%20Caramel%20Biscoff"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Lemon Curd &amp; Vanilla</div>
+                      <div class="flavour-note">
+                        Zesty house citrus curd balanced with fluffy buttercream
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Lemon%20Curd%20Vanilla"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Cookies &amp; Cream</div>
+                      <div class="flavour-note">
+                        Crushed chocolate sandwich cookies folded into sweet cream
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html?flavour=Cookies%20and%20Cream"
+                      class="flavour-order-link"
+                    >
+                      Inquire &rarr;
+                    </a>
+                  </li>
+                  <li class="flavour-item">
+                    <div>
+                      <div class="flavour-name">Custom Flavour Requests</div>
+                      <div class="flavour-note">
+                        Have something special in mind? Mention it in your inquiry
+                      </div>
+                    </div>
+                    <a
+                      href="Pages/Order/order.html"
+                      class="flavour-order-link"
+                    >
+                      Ask Mehar &rarr;
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About Mehar & Location Section -->
+      <section class="section" id="about">
+        <div class="container about-grid">
+          <div class="about-story reveal">
+            <div class="section-header section-header--left">
+              <span class="section-kicker">Meet the Baker</span>
+              <h2 class="section-title">About <em>Mehar</em></h2>
+            </div>
+
+            <div class="about-credential">
+              <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+              <span>George Brown Certified Cake Designer</span>
+            </div>
+
             <p>
               Hi, I'm Mehar, a George Brown Certified Cake Designer based in
-              Canada. I specialize in creating homemade baked goods that bring
-              your biggest ideas to a tasty realization. At Tasty Bakes, I craft
-              unique and delicious cakes and treats that not only look beautiful
-              but taste amazing too.
+              Brampton, Canada. I specialize in creating homemade baked goods
+              that bring your biggest ideas to a tasty realization. At Tasty
+              Bakes, I craft unique and delicious cakes and treats that not only
+              look beautiful, but taste amazing too.
             </p>
             <p>
-              You can contact me through the information below, reach out via
-              social media, or place your custom order directly through our
-              website. Let's create something sweet together!
+              Whether you're celebrating a milestone birthday, bridal shower,
+              Eid gathering, or gifting someone special, you can reach out
+              directly or submit a custom order inquiry right through the site.
+              Let's create something sweet together!
+            </p>
+
+            <h3 class="services-heading">What We Bake</h3>
+            <ul class="services-list">
+              <li>
+                <i class="fa-solid fa-cake-candles" aria-hidden="true"></i>
+                Custom Celebration Cakes
+              </li>
+              <li>
+                <i class="fa-solid fa-stroopwafel" aria-hidden="true"></i>
+                Hand-Piped Cupcakes
+              </li>
+              <li>
+                <i class="fa-solid fa-cookie-bite" aria-hidden="true"></i>
+                Decorated Sugar Cookies
+              </li>
+              <li>
+                <i class="fa-solid fa-gift" aria-hidden="true"></i>
+                Truffles, Dates &amp; Treat Boxes
+              </li>
+            </ul>
+          </div>
+
+          <div class="map-card reveal">
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2884.47825746675!2d-79.8257490239067!3d43.70060914936345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b140c969fd8a7%3A0x80186b3547271aec!2sTasty%20Bakes!5e0!3m2!1sen!2sca!4v1717880653103!5m2!1sen!2sca"
+              class="map-frame"
+              title="Tasty Bakes Pickup Location in Brampton, Ontario"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+            <div class="map-caption">
+              <span>
+                <strong>Pickup Location:</strong> 5 Pauline Crescent, Brampton, ON
+              </span>
+              <a
+                href="https://maps.google.com/?q=5+Pauline+Crescent,+Brampton,+ON"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Open in Maps &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact & Social Media Section -->
+      <section class="section section--blush" id="contact">
+        <div class="container">
+          <div class="section-header reveal">
+            <span class="section-kicker">Get In Touch</span>
+            <h2 class="section-title">Contact <em>Tasty Bakes</em></h2>
+            <p class="section-subtitle">
+              Have a question about availability, flavours, or an upcoming
+              event? Reach out below or send a custom inquiry anytime.
             </p>
           </div>
-          <div class="services-text">
-            <span>Services</span>
-            <li>Cakes</li>
-            <li>Cupcakes</li>
-            <li>Cookies</li>
-            <li>More</li>
+
+          <div class="contact-grid">
+            <div class="contact-card reveal">
+              <h3>Contact Information</h3>
+              <p class="contact-card-lead">
+                Local pickup available in Brampton, Ontario by confirmed order.
+              </p>
+
+              <ul class="contact-list">
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <i class="fa-solid fa-location-dot"></i>
+                  </span>
+                  <div>
+                    <span class="contact-label">Location</span>
+                    <span class="contact-value">5 Pauline Crescent, Brampton, ON</span>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <i class="fa-solid fa-phone"></i>
+                  </span>
+                  <div>
+                    <span class="contact-label">Phone</span>
+                    <span class="contact-value">
+                      <a href="tel:123-456-7890">123-456-7890</a>
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <i class="fa-solid fa-envelope"></i>
+                  </span>
+                  <div>
+                    <span class="contact-label">Email</span>
+                    <span class="contact-value">
+                      <a href="mailto:tastybakes@gmail.com">tastybakes@gmail.com</a>
+                    </span>
+                  </div>
+                </li>
+                <li>
+                  <span class="contact-icon" aria-hidden="true">
+                    <i class="fa-solid fa-clock"></i>
+                  </span>
+                  <div>
+                    <span class="contact-label">Call Hours</span>
+                    <span class="contact-value">Monday to Friday, 3:00 PM &ndash; 10:00 PM</span>
+                  </div>
+                </li>
+              </ul>
+
+              <p class="contact-notice">
+                <strong>Please note:</strong> Calls are only answered during the
+                listed hours. For custom quotes, our online order form is open
+                24/7.
+              </p>
+
+              <div class="contact-card-cta">
+                <a href="Pages/Order/order.html" class="btn btn--primary">
+                  Open Custom Order Form
+                  <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+
+            <div class="social-panel reveal">
+              <h3>Follow &amp; Message Us</h3>
+              <p class="social-panel-lead">
+                See our newest cakes, seasonal holiday boxes, and behind-the-scenes
+                bakes — or send us inspiration photos via DM.
+              </p>
+
+              <div class="social-cards">
+                <a
+                  href="https://www.instagram.com/tastybakes.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-channel"
+                >
+                  <span class="social-channel-icon social-channel-icon--ig" aria-hidden="true">
+                    <i class="fa-brands fa-instagram"></i>
+                  </span>
+                  <div class="social-channel-body">
+                    <p class="social-channel-name">Instagram</p>
+                    <p class="social-channel-handle">@tastybakes.ca &bull; Latest bakes &amp; DMs</p>
+                  </div>
+                  <i class="fa-solid fa-arrow-right social-channel-arrow" aria-hidden="true"></i>
+                </a>
+
+                <a
+                  href="https://www.facebook.com/tastybakes.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-channel"
+                >
+                  <span class="social-channel-icon social-channel-icon--fb" aria-hidden="true">
+                    <i class="fa-brands fa-facebook-f"></i>
+                  </span>
+                  <div class="social-channel-body">
+                    <p class="social-channel-name">Facebook</p>
+                    <p class="social-channel-handle">Tasty Bakes &bull; Community &amp; updates</p>
+                  </div>
+                  <i class="fa-solid fa-arrow-right social-channel-arrow" aria-hidden="true"></i>
+                </a>
+              </div>
+
+              <div class="social-mini-strip" aria-label="Instagram preview gallery">
+                <a
+                  href="https://www.instagram.com/tastybakes.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="img/test.jpg" alt="Chocolate hazelnut truffle on Instagram" loading="lazy" />
+                </a>
+                <a
+                  href="https://www.instagram.com/tastybakes.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="img/test2.jpg" alt="Eid Mubarak sugar cookies on Instagram" loading="lazy" />
+                </a>
+                <a
+                  href="https://www.instagram.com/tastybakes.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="img/cakes.png" alt="Custom cakes on Instagram" loading="lazy" />
+                </a>
+                <a
+                  href="https://www.instagram.com/tastybakes.ca/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <img src="img/cupcakes.png" alt="Cupcakes on Instagram" loading="lazy" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="about-map">
-          <span>Location</span>
-          <iframe
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2884.47825746675!2d-79.8257490239067!3d43.70060914936345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x882b140c969fd8a7%3A0x80186b3547271aec!2sTasty%20Bakes!5e0!3m2!1sen!2sca!4v1717880653103!5m2!1sen!2sca"
-            class="google-map"
-            allowfullscreen=""
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-          ></iframe>
-        </div>
-      </div>
-    </div>
+      </section>
+    </main>
 
-    <!-- Seperator -->
+    <!-- Shared Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#home" class="footer-logo-wrap">
+              <span class="footer-logo-badge">
+                <img src="img/headerLogo.png" alt="Tasty Bakes Logo" />
+              </span>
+              <span class="footer-brand-name">Tasty Bakes</span>
+            </a>
+            <p>
+              Homemade custom cakes, cupcakes, cookies, and specialty treats
+              crafted in Brampton, ON by Mehar, George Brown Certified Cake
+              Designer.
+            </p>
+          </div>
 
-    <!-- Contact Section -->
-    <div class="contact" id="contact" href="#contact">
-      <h1 class="page-title">
-        <span class="pageText">Contact Me</span>
-      </h1>
-      <div class="contact-container">
-        <div class="contact-info">
-          <span>Contact Information</span>
-          <p>
-            <i class="fa-solid fa-location-dot"></i> 5 Pauline Crescent,
-            Brampton, ON
-          </p>
-          <p>
-            <i class="fa fa-phone"></i>
-            <a href="tel:123-456-7890"> 123-456-7890</a>
-          </p>
-          <p>
-            <i class="fa fa-envelope"></i>
-            <a href="mailto:tastybakes@gmail.com"> tastybakes@gmail.com</a>
-          </p>
-          <p>
-            <i class="fa-solid fa-clock"></i> Monday to Friday between 3pm -
-            10pm
-          </p>
-          <p class="notice">*Only call during the listed times*</p>
-        </div>
+          <div>
+            <h4 class="footer-heading">Explore</h4>
+            <ul class="footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#gallery">Portfolio</a></li>
+              <li><a href="#flavours">Flavours &amp; Process</a></li>
+              <li><a href="#about">About Mehar</a></li>
+              <li><a href="#contact">Contact</a></li>
+            </ul>
+          </div>
 
-        <div class="social-media">
-          <span>Social Media</span>
-          <p>Send us a message on our social media platforms!</p>
-          <div class="media-embedd">
-            <blockquote
-              class="instagram-media"
-              data-instgrm-permalink="https://www.instagram.com/tastybakes.ca/"
-              data-instgrm-version="14"
-            ></blockquote>
-            <script async src="//www.instagram.com/embed.js"></script>
+          <div>
+            <h4 class="footer-heading">Galleries</h4>
+            <ul class="footer-links">
+              <li><a href="Pages/Gallery/cakes.html">Custom Cakes</a></li>
+              <li><a href="Pages/Gallery/cupcakes.html">Artisan Cupcakes</a></li>
+              <li><a href="Pages/Gallery/cookies.html">Decorated Cookies</a></li>
+              <li><a href="Pages/Gallery/more.html">Specialty Treats</a></li>
+              <li><a href="Pages/Order/order.html">Custom Order Form</a></li>
+            </ul>
+          </div>
 
-            <iframe
-              src="https://www.facebook.com/plugins/page.php?href=https%3A%2F%2Fwww.facebook.com%2Ftastybakes.ca%2F&tabs=timeline&width=300&height=410&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=false&appId"
-              width="300"
-              height="410"
-              class="facebook-media"
-              scrolling="no"
-              frameborder="0"
-              allowfullscreen="true"
-              allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-            ></iframe>
+          <div>
+            <h4 class="footer-heading">Pickup &amp; Social</h4>
+            <p class="footer-contact-text">
+              5 Pauline Crescent, Brampton, ON<br />
+              Mon &ndash; Fri: 3:00 PM &ndash; 10:00 PM<br />
+              <a href="mailto:tastybakes@gmail.com">tastybakes@gmail.com</a>
+            </p>
+            <div class="footer-socials">
+              <a
+                href="https://www.instagram.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </div>
           </div>
         </div>
+
+        <div class="footer-bottom">
+          <p>&copy; <span data-current-year>2026</span> Tasty Bakes. All rights reserved.</p>
+          <p>Handcrafted with care in Brampton, Ontario.</p>
+        </div>
       </div>
-    </div>
+    </footer>
+
+    <script src="js/portfolio-data.js"></script>
+    <script src="js/main.js"></script>
   </body>
 </html>
