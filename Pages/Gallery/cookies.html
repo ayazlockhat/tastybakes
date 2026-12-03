@@ -1,112 +1,259 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root-prefix="../../">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="galleryStyles.css" />
-    <link rel="icon" href="/img/tabLogo.jpg" />
+    <meta
+      name="description"
+      content="Explore custom royal icing and embossed decorated sugar cookies by Tasty Bakes in Brampton, ON — ideal for Eid, weddings, showers, and favours."
+    />
+    <link rel="icon" href="../../img/tabLogo.jpg" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       rel="stylesheet"
     />
-    <title>Cookies Gallery</title>
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="galleryStyles.css" />
+    <title>Decorated Cookies Gallery | Tasty Bakes</title>
   </head>
   <body>
-    <!-- Header -->
-    <div class="header">
-      <div class="headerTitle">
-        <a href="/">
-          <img src="/img/headerLogo.png" alt="Tasty Bakes" class="headerLogo" />
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="../../index.html" class="brand-link" aria-label="Tasty Bakes Home">
+          <img
+            src="../../img/headerLogo.png"
+            alt="Tasty Bakes"
+            class="brand-logo"
+          />
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link is-active" href="../../index.html#gallery">Gallery</a></li>
+            <li><a class="nav-link" href="../../index.html#flavours">Flavours</a></li>
+            <li><a class="nav-link" href="../../index.html#about">About</a></li>
+            <li><a class="nav-link" href="../../index.html#contact">Contact</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <div class="nav-socials" aria-label="Social Media">
+              <a
+                href="https://www.instagram.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-btn"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-btn"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </div>
+            <a href="../Order/order.html?category=cookies" class="btn btn--primary btn--sm">
+              Order Now
+            </a>
+          </div>
+        </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li>
+          <a class="mobile-nav-link" href="../../index.html">
+            <span>Home</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="cakes.html">
+            <span>Cakes Gallery</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="cupcakes.html">
+            <span>Cupcakes Gallery</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link is-active" href="cookies.html">
+            <span>Cookies Gallery</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="more.html">
+            <span>More Treats</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="../Order/order.html?category=cookies" class="btn btn--primary">
+          Order Custom Cookies <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
         </a>
       </div>
-      <div class="headerLinksContainer">
-        <div class="headerLinks">
-          <a class="link" href="/#gallery">Gallery</a>
-          <a class="link" href="/#about">About</a>
-          <a class="link" href="/#contact">Contact</a>
+    </nav>
+
+    <main>
+      <section class="page-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <a href="../../index.html#gallery">Gallery</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Cookies</span>
+          </nav>
+
+          <h1 class="page-hero-title">Decorated <em>Cookies</em></h1>
+          <p class="page-hero-desc">
+            Tender vanilla shortbread cookies hand-decorated with royal icing,
+            ornate embossing, and custom metallic lettering — crafted for Eid
+            gift boxes, weddings, baby showers, and milestone favours.
+          </p>
+
+          <div class="gallery-switcher" role="navigation" aria-label="Gallery Categories">
+            <a href="cakes.html" class="gallery-tab">Cakes</a>
+            <a href="cupcakes.html" class="gallery-tab">Cupcakes</a>
+            <a href="cookies.html" class="gallery-tab is-current" aria-current="page">Cookies</a>
+            <a href="more.html" class="gallery-tab">More Treats</a>
+          </div>
         </div>
-        <div class="socialLinks">
-          <a
-            href="https://www.instagram.com/tastybakes.ca/"
-            target="_blank"
-            class="social-link"
-            ><i class="fa-brands fa-instagram"></i
-          ></a>
-          <a
-            href="https://www.facebook.com/tastybakes.ca/"
-            target="_blank"
-            class="social-link"
-            ><i class="fa-brands fa-facebook"></i
-          ></a>
+      </section>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="galleryWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fffcf3" />
+              <stop offset="56%" stop-color="#fcf0f2" />
+              <stop offset="100%" stop-color="#fae5ec" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 0v5.63C149.93 59 314.09 71.32 475.83 42.57c43-7.64 84.23-20.12 127.61-26.46 59-8.63 112.48 12.24 165.56 35.4C827.93 77.22 886 95.24 951.2 90c86.53-7 172.46-45.71 248.8-84.81V0z"
+            fill="url(#galleryWave)"
+          />
+        </svg>
+      </div>
+
+      <section class="gallery-section">
+        <div class="container">
+          <div class="gallery-grid" id="categoryGalleryGrid" data-category="cookies"></div>
+
+          <div class="gallery-cta-banner reveal">
+            <div class="gallery-cta-copy">
+              <h2>Planning custom cookie favours or gift boxes?</h2>
+              <p>
+                Tell us your theme, colour scheme, and quantity — we'll design a
+                coordinated set tailored to your celebration.
+              </p>
+            </div>
+            <div class="gallery-cta-actions">
+              <a href="../Order/order.html?category=cookies" class="btn btn--primary">
+                Order Custom Cookies <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+              </a>
+              <a href="../../index.html#contact" class="btn btn--secondary">
+                Contact Mehar
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../../index.html" class="footer-logo-wrap">
+              <span class="footer-logo-badge">
+                <img src="../../img/headerLogo.png" alt="Tasty Bakes Logo" />
+              </span>
+              <span class="footer-brand-name">Tasty Bakes</span>
+            </a>
+            <p>
+              Homemade custom cakes, cupcakes, cookies, and specialty treats
+              crafted in Brampton, ON by Mehar, George Brown Certified Cake Designer.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Explore</h4>
+            <ul class="footer-links">
+              <li><a href="../../index.html">Home</a></li>
+              <li><a href="../../index.html#flavours">Flavours &amp; Process</a></li>
+              <li><a href="../../index.html#about">About Mehar</a></li>
+              <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Galleries</h4>
+            <ul class="footer-links">
+              <li><a href="cakes.html">Custom Cakes</a></li>
+              <li><a href="cupcakes.html">Artisan Cupcakes</a></li>
+              <li><a href="cookies.html">Decorated Cookies</a></li>
+              <li><a href="more.html">Specialty Treats</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Pickup &amp; Social</h4>
+            <p class="footer-contact-text">
+              5 Pauline Crescent, Brampton, ON<br />
+              Mon &ndash; Fri: 3:00 PM &ndash; 10:00 PM<br />
+              <a href="mailto:tastybakes@gmail.com">tastybakes@gmail.com</a>
+            </p>
+            <div class="footer-socials">
+              <a
+                href="https://www.instagram.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span data-current-year>2026</span> Tasty Bakes. All rights reserved.</p>
+          <p>Handcrafted with care in Brampton, Ontario.</p>
         </div>
       </div>
-    </div>
+    </footer>
 
-    <div class="gallery-Intro">
-      <h1>Cookies Gallery</h1>
-      <p>
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea
-        commodo consequat.
-      </p>
-    </div>
-
-    <div style="overflow: hidden">
-      <svg
-        preserveAspectRatio="none"
-        viewBox="0 0 1200 120"
-        xmlns="http://www.w3.org/2000/svg"
-        style="width: 116%; height: 77px"
-      >
-        <defs>
-          <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color: rgba(254, 251, 234, 1)" />
-            <stop offset="55%" style="stop-color: rgba(255, 219, 224, 1)" />
-            <stop offset="95%" style="stop-color: rgba(255, 205, 228, 1)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z"
-          opacity=".25"
-          fill="url(#waveGradient)"
-        />
-        <path
-          d="M0 0v15.81c13 21.11 27.64 41.05 47.69 56.24C99.41 111.27 165 111 224.58 91.58c31.15-10.15 60.09-26.07 89.67-39.8 40.92-19 84.73-46 130.83-49.67 36.26-2.85 70.9 9.42 98.6 31.56 31.77 25.39 62.32 62 103.63 73 40.44 10.79 81.35-6.69 119.13-24.28s75.16-39 116.92-43.05c59.73-5.85 113.28 22.88 168.9 38.84 30.2 8.66 59 6.17 87.09-7.5 22.43-10.89 48-26.93 60.65-49.24V0z"
-          opacity=".5"
-          fill="url(#waveGradient)"
-        />
-        <path
-          d="M0 0v5.63C149.93 59 314.09 71.32 475.83 42.57c43-7.64 84.23-20.12 127.61-26.46 59-8.63 112.48 12.24 165.56 35.4C827.93 77.22 886 95.24 951.2 90c86.53-7 172.46-45.71 248.8-84.81V0z"
-          fill="url(#waveGradient)"
-        />
-      </svg>
-    </div>
-
-    <div class="gallery">
-      <div class="gallery-container">
-        <img src="/img/cakes.png" alt="Square 1" class="gallery-item" />
-        <img src="/img/cupcakes.png" alt="Square 2" class="gallery-item" />
-        <img src="/img/cookies.png" alt="Square 3" class="gallery-item" />
-        <img src="/img/more.png" alt="Square 4" class="gallery-item" />
-        <img src="/img/cakes.png" alt="Square 1" class="gallery-item" />
-        <img src="/img/cupcakes.png" alt="Square 2" class="gallery-item" />
-        <img src="/img/cookies.png" alt="Square 3" class="gallery-item" />
-        <img src="/img/more.png" alt="Square 4" class="gallery-item" />
-        <img src="/img/cakes.png" alt="Square 1" class="gallery-item" />
-        <img src="/img/cupcakes.png" alt="Square 2" class="gallery-item" />
-        <img src="/img/cookies.png" alt="Square 3" class="gallery-item" />
-        <img src="/img/more.png" alt="Square 4" class="gallery-item" />
-      </div>
-    </div>
-
-    <div class="buttons">
-      <a href="/Pages/Order/order.html" class="orderButton">Order Now</a>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-      <!-- Footer content here -->
-    </div>
+    <script src="../../js/portfolio-data.js"></script>
+    <script src="../../js/main.js"></script>
   </body>
 </html>

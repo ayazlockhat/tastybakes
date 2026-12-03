@@ -1,224 +1,561 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root-prefix="../../">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="orderStyles.css" />
-    <link rel="icon" href="/img/tabLogo.jpg" />
+    <meta
+      name="description"
+      content="Submit a custom cake, cupcake, cookie, or specialty treat inquiry with Tasty Bakes in Brampton, ON. We respond within 1 to 4 business days."
+    />
+    <link rel="icon" href="../../img/tabLogo.jpg" />
     <link
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="../../styles.css" />
+    <link rel="stylesheet" href="orderStyles.css" />
     <script
       type="text/javascript"
       src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"
     ></script>
-
     <script type="text/javascript">
-      emailjs.init("Wk2v_EmcLsCDwPsf1");
+      if (window.emailjs) {
+        emailjs.init("Wk2v_EmcLsCDwPsf1");
+      }
     </script>
-    <script src="orderEmailController.js"></script>
-    <title>Order Now</title>
+    <title>Custom Order Inquiry | Tasty Bakes</title>
   </head>
   <body>
-    <!-- Header -->
-    <div class="header">
-      <div class="headerTitle">
-        <a href="/">
-          <img src="/img/headerLogo.png" alt="Tasty Bakes" class="headerLogo" />
+    <!-- Sticky Header -->
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="../../index.html" class="brand-link" aria-label="Tasty Bakes Home">
+          <img
+            src="../../img/headerLogo.png"
+            alt="Tasty Bakes"
+            class="brand-logo"
+          />
+        </a>
+
+        <nav class="nav-desktop" aria-label="Primary Navigation">
+          <ul class="nav-links">
+            <li><a class="nav-link" href="../../index.html#gallery">Gallery</a></li>
+            <li><a class="nav-link" href="../../index.html#flavours">Flavours</a></li>
+            <li><a class="nav-link" href="../../index.html#about">About</a></li>
+            <li><a class="nav-link" href="../../index.html#contact">Contact</a></li>
+          </ul>
+
+          <div class="nav-actions">
+            <div class="nav-socials" aria-label="Social Media">
+              <a
+                href="https://www.instagram.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-btn"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-btn"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </div>
+            <a href="../../index.html#gallery" class="btn btn--secondary btn--sm">
+              Browse Gallery
+            </a>
+          </div>
+        </nav>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobileDrawer"
+        >
+          <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation" aria-hidden="true">
+      <ul class="mobile-nav-list">
+        <li>
+          <a class="mobile-nav-link" href="../../index.html">
+            <span>Home</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="../Gallery/cakes.html">
+            <span>Cakes Gallery</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="../Gallery/cupcakes.html">
+            <span>Cupcakes Gallery</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="../Gallery/cookies.html">
+            <span>Cookies Gallery</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+        <li>
+          <a class="mobile-nav-link" href="../Gallery/more.html">
+            <span>More Treats</span>
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          </a>
+        </li>
+      </ul>
+      <div class="mobile-drawer-footer">
+        <a href="../../index.html#contact" class="btn btn--secondary">
+          Contact Information
         </a>
       </div>
-      <div class="headerLinksContainer">
-        <div class="headerLinks">
-          <a class="link" href="/#gallery">Gallery</a>
-          <a class="link" href="/#about">About</a>
-          <a class="link" href="/#contact">Contact</a>
+    </nav>
+
+    <main>
+      <section class="order-hero">
+        <div class="container">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../../index.html">Home</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Custom Order Inquiry</span>
+          </nav>
+
+          <h1 class="order-hero-title">Custom Order <em>Inquiry</em></h1>
+          <p class="order-hero-desc">
+            Tell us about your celebration and we'll review your submission and
+            reach out directly. Due to the high volume of custom inquiries,
+            please allow 1 to 4 business days for a response.
+          </p>
         </div>
-        <div class="socialLinks">
-          <a
-            href="https://www.instagram.com/tastybakes.ca/"
-            target="_blank"
-            class="social-link"
-            ><i class="fa-brands fa-instagram"></i
-          ></a>
-          <a
-            href="https://www.facebook.com/tastybakes.ca/"
-            target="_blank"
-            class="social-link"
-            ><i class="fa-brands fa-facebook"></i
-          ></a>
+      </section>
+
+      <div class="wave-divider" aria-hidden="true">
+        <svg preserveAspectRatio="none" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="orderWave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#fffcf3" />
+              <stop offset="56%" stop-color="#fcf0f2" />
+              <stop offset="100%" stop-color="#fae5ec" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M0 0v5.63C149.93 59 314.09 71.32 475.83 42.57c43-7.64 84.23-20.12 127.61-26.46 59-8.63 112.48 12.24 165.56 35.4C827.93 77.22 886 95.24 951.2 90c86.53-7 172.46-45.71 248.8-84.81V0z"
+            fill="url(#orderWave)"
+          />
+        </svg>
+      </div>
+
+      <section class="order-section">
+        <div class="container order-layout">
+          <!-- Main Inquiry Form Card -->
+          <div class="order-card">
+            <div class="prefill-banner" id="prefillBanner" hidden>
+              <div class="prefill-banner-text">
+                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                <span id="prefillBannerText"></span>
+              </div>
+              <button type="button" class="prefill-clear" id="prefillClearBtn">
+                Clear
+              </button>
+            </div>
+
+            <form class="orderForm" id="orderForm" novalidate>
+              <!-- Order Type Selector -->
+              <div class="chip-group-block">
+                <span class="chip-group-label" id="orderTypeLabel">What are you ordering?</span>
+                <div class="chip-list" role="group" aria-labelledby="orderTypeLabel" id="orderTypeChips">
+                  <button type="button" class="choice-chip is-selected" data-order-type="Custom Cake">
+                    <i class="fa-solid fa-cake-candles" aria-hidden="true"></i> Custom Cake
+                  </button>
+                  <button type="button" class="choice-chip" data-order-type="Cupcakes">
+                    <i class="fa-solid fa-stroopwafel" aria-hidden="true"></i> Cupcakes
+                  </button>
+                  <button type="button" class="choice-chip" data-order-type="Decorated Cookies">
+                    <i class="fa-solid fa-cookie-bite" aria-hidden="true"></i> Decorated Cookies
+                  </button>
+                  <button type="button" class="choice-chip" data-order-type="Specialty Treats">
+                    <i class="fa-solid fa-gift" aria-hidden="true"></i> Specialty Treats
+                  </button>
+                </div>
+                <input type="hidden" id="orderType" name="orderType" value="Custom Cake" />
+              </div>
+
+              <div class="order-form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="fullName">
+                    Full Name <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    class="form-control"
+                    placeholder="Enter your full name"
+                    autocomplete="name"
+                    required
+                  />
+                  <span class="field-error" id="error-fullName" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">
+                    Email <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    class="form-control"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                  />
+                  <span class="field-error" id="error-email" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="occasion">
+                    Occasion <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="occasion"
+                    name="occasion"
+                    class="form-control"
+                    placeholder="e.g., Birthday, Bridal Shower, Eid"
+                    required
+                  />
+                  <span class="field-error" id="error-occasion" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="servings">
+                    Number of Servings <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="servings"
+                    name="servings"
+                    class="form-control"
+                    placeholder="e.g., 20–25 guests or 2 dozen"
+                    required
+                  />
+                  <span class="field-error" id="error-servings" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="dueDate">
+                    Event / Pickup Date <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="dueDate"
+                    name="dueDate"
+                    class="form-control"
+                    required
+                  />
+                  <span class="field-hint">We recommend inquiring 1&ndash;2 weeks in advance.</span>
+                  <span class="field-error" id="error-dueDate" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="budget">
+                    Estimated Budget <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="budget"
+                    name="budget"
+                    class="form-control"
+                    placeholder="e.g., $85 – $140 CAD"
+                    required
+                  />
+                  <span class="field-error" id="error-budget" role="alert"></span>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="flavour">
+                    Preferred Flavour <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="flavour"
+                    name="flavour"
+                    class="form-control"
+                    placeholder="Type a flavour or pick a popular option below"
+                    required
+                  />
+                  <div class="quick-picks" aria-label="Popular flavour quick picks">
+                    <button type="button" class="quick-pick-btn" data-flavour="Rich Chocolate Fudge">
+                      Chocolate Fudge
+                    </button>
+                    <button type="button" class="quick-pick-btn" data-flavour="Chocolate Hazelnut">
+                      Chocolate Hazelnut
+                    </button>
+                    <button type="button" class="quick-pick-btn" data-flavour="Classic Vanilla Bean">
+                      Vanilla Bean
+                    </button>
+                    <button type="button" class="quick-pick-btn" data-flavour="Red Velvet Cream Cheese">
+                      Red Velvet
+                    </button>
+                    <button type="button" class="quick-pick-btn" data-flavour="Pistachio Rosewater">
+                      Pistachio Rose
+                    </button>
+                    <button type="button" class="quick-pick-btn" data-flavour="Salted Caramel Biscoff">
+                      Caramel Biscoff
+                    </button>
+                  </div>
+                  <span class="field-error" id="error-flavour" role="alert"></span>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="message">
+                    Messages / Cake Toppers <span class="optional-tag">(Optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="message"
+                    name="message"
+                    class="form-control"
+                    placeholder="e.g., Happy 30th Sarah!, Gold acrylic topper"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="inspoLink">
+                    Inspiration Link <span class="optional-tag">(Optional)</span>
+                  </label>
+                  <input
+                    type="url"
+                    id="inspoLink"
+                    name="inspoLink"
+                    class="form-control"
+                    placeholder="Paste a Pinterest or Instagram link"
+                  />
+                  <span class="field-hint">
+                    Have photos on your phone? You can also DM them to @tastybakes.ca after submitting.
+                  </span>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="description">
+                    Design Description <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="description"
+                    name="description"
+                    class="form-control"
+                    rows="4"
+                    placeholder="Share your colour palette, theme, decorations, or any special ideas you have in mind..."
+                    required
+                  ></textarea>
+                  <span class="field-error" id="error-description" role="alert"></span>
+                </div>
+
+                <div class="form-group form-group--full">
+                  <label class="form-label" for="comments">
+                    Additional Notes or Dietary Preferences <span class="optional-tag">(Optional)</span>
+                  </label>
+                  <textarea
+                    id="comments"
+                    name="comments"
+                    class="form-control"
+                    rows="3"
+                    placeholder="Allergies, preferred pickup time window, or any extra details..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="form-alert form-alert--error" id="formErrorBanner" role="alert" hidden>
+                <i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+                <div id="formErrorText"></div>
+              </div>
+
+              <div class="submit-row">
+                <p class="submit-note">
+                  <span class="required-mark">*</span> Required fields &bull; Submitting is a quote request, not a final charge.
+                </p>
+                <button type="submit" class="btn btn--primary submit-btn" id="submitOrderBtn">
+                  <span class="submit-btn-label">Submit Inquiry</span>
+                  <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                </button>
+              </div>
+            </form>
+
+            <!-- Inline Success State -->
+            <div class="order-confirmation" id="orderConfirmation" hidden>
+              <span class="confirmation-icon" aria-hidden="true">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <h2>Inquiry Received!</h2>
+              <p id="confirmationMessage">
+                Thank you for reaching out to Tasty Bakes. Mehar will review
+                your custom order details and get back to you within 1 to 4
+                business days.
+              </p>
+              <div class="confirmation-actions">
+                <button type="button" class="btn btn--secondary" id="submitAnotherBtn">
+                  Submit Another Inquiry
+                </button>
+                <a href="../../index.html" class="btn btn--primary">
+                  Back to Home
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Helpful Ordering Sidebar -->
+          <aside class="order-sidebar" aria-label="Ordering Guide">
+            <div class="guide-card guide-card--cream">
+              <h3>Before You Order</h3>
+              <ul class="guide-list">
+                <li>
+                  <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                  <span>
+                    <strong>Response Time:</strong> Please allow 1&ndash;4 business
+                    days for quote review and availability confirmation.
+                  </span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                  <span>
+                    <strong>Local Pickup:</strong> All orders are picked up fresh
+                    at 5 Pauline Crescent, Brampton, ON.
+                  </span>
+                </li>
+                <li>
+                  <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                  <span>
+                    <strong>Inspiration Photos:</strong> Paste a link in the form
+                    or message your reference photos directly on Instagram.
+                  </span>
+                </li>
+              </ul>
+              <a
+                href="https://www.instagram.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="guide-dm-link"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                DM @tastybakes.ca on Instagram &rarr;
+              </a>
+            </div>
+
+            <div class="guide-card">
+              <h3>Quick Serving Guide</h3>
+              <table class="serving-table">
+                <tbody>
+                  <tr>
+                    <th>6" Round Cake</th>
+                    <td>10 &ndash; 14 guests</td>
+                  </tr>
+                  <tr>
+                    <th>8" Round Cake</th>
+                    <td>20 &ndash; 28 guests</td>
+                  </tr>
+                  <tr>
+                    <th>Two-Tier (6" + 8")</th>
+                    <td>35 &ndash; 45 guests</td>
+                  </tr>
+                  <tr>
+                    <th>Cupcakes / Cookies</th>
+                    <td>Min. 1 dozen</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="../../index.html" class="footer-logo-wrap">
+              <span class="footer-logo-badge">
+                <img src="../../img/headerLogo.png" alt="Tasty Bakes Logo" />
+              </span>
+              <span class="footer-brand-name">Tasty Bakes</span>
+            </a>
+            <p>
+              Homemade custom cakes, cupcakes, cookies, and specialty treats
+              crafted in Brampton, ON by Mehar, George Brown Certified Cake Designer.
+            </p>
+          </div>
+          <div>
+            <h4 class="footer-heading">Explore</h4>
+            <ul class="footer-links">
+              <li><a href="../../index.html">Home</a></li>
+              <li><a href="../../index.html#flavours">Flavours &amp; Process</a></li>
+              <li><a href="../../index.html#about">About Mehar</a></li>
+              <li><a href="../../index.html#contact">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Galleries</h4>
+            <ul class="footer-links">
+              <li><a href="../Gallery/cakes.html">Custom Cakes</a></li>
+              <li><a href="../Gallery/cupcakes.html">Artisan Cupcakes</a></li>
+              <li><a href="../Gallery/cookies.html">Decorated Cookies</a></li>
+              <li><a href="../Gallery/more.html">Specialty Treats</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="footer-heading">Pickup &amp; Social</h4>
+            <p class="footer-contact-text">
+              5 Pauline Crescent, Brampton, ON<br />
+              Mon &ndash; Fri: 3:00 PM &ndash; 10:00 PM<br />
+              <a href="mailto:tastybakes@gmail.com">tastybakes@gmail.com</a>
+            </p>
+            <div class="footer-socials">
+              <a
+                href="https://www.instagram.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Instagram"
+              >
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+              </a>
+              <a
+                href="https://www.facebook.com/tastybakes.ca/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="footer-social-btn"
+                aria-label="Facebook"
+              >
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; <span data-current-year>2026</span> Tasty Bakes. All rights reserved.</p>
+          <p>Handcrafted with care in Brampton, Ontario.</p>
         </div>
       </div>
-    </div>
+    </footer>
 
-    <div style="overflow: hidden">
-      <svg
-        preserveAspectRatio="none"
-        viewBox="0 0 1200 120"
-        xmlns="http://www.w3.org/2000/svg"
-        style="width: 116%; height: 77px"
-      >
-        <defs>
-          <linearGradient id="waveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" style="stop-color: rgba(254, 251, 234, 1)" />
-            <stop offset="55%" style="stop-color: rgba(255, 219, 224, 1)" />
-            <stop offset="95%" style="stop-color: rgba(255, 205, 228, 1)" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z"
-          opacity=".25"
-          fill="url(#waveGradient)"
-        />
-        <path
-          d="M0 0v15.81c13 21.11 27.64 41.05 47.69 56.24C99.41 111.27 165 111 224.58 91.58c31.15-10.15 60.09-26.07 89.67-39.8 40.92-19 84.73-46 130.83-49.67 36.26-2.85 70.9 9.42 98.6 31.56 31.77 25.39 62.32 62 103.63 73 40.44 10.79 81.35-6.69 119.13-24.28s75.16-39 116.92-43.05c59.73-5.85 113.28 22.88 168.9 38.84 30.2 8.66 59 6.17 87.09-7.5 22.43-10.89 48-26.93 60.65-49.24V0z"
-          opacity=".5"
-          fill="url(#waveGradient)"
-        />
-        <path
-          d="M0 0v5.63C149.93 59 314.09 71.32 475.83 42.57c43-7.64 84.23-20.12 127.61-26.46 59-8.63 112.48 12.24 165.56 35.4C827.93 77.22 886 95.24 951.2 90c86.53-7 172.46-45.71 248.8-84.81V0z"
-          fill="url(#waveGradient)"
-        />
-      </svg>
-    </div>
-
-    <div class="orderIntro-Container">
-      <div class="order-Intro">
-        <span>Custom Order Inquiry</span>
-        <p>
-          For all Custom Order inquiries, please fill out the form below. We
-          will review the submissions and reach out to you directly. Due to the
-          high number of inquiries that we receive, please allow between 1 to 4
-          business days for us to get back to you
-        </p>
-      </div>
-    </div>
-
-    <div class="orderFormContainer">
-      <form class="orderForm">
-        <div class="formGroup">
-          <label for="fullName">Full Name <b>*</b></label>
-          <input
-            type="text"
-            id="fullName"
-            name="fullName"
-            placeholder="Enter your full name"
-            required
-          />
-        </div>
-
-        <div class="formGroup">
-          <label for="email">Email <b>*</b></label>
-          <input
-            type="email"
-            id="email"
-            name="email"
-            placeholder="Enter your e-mail"
-            required
-          />
-        </div>
-
-        <div class="formGroup">
-          <label for="occasion">Occasion <b>*</b></label>
-          <input
-            type="text"
-            id="occasion"
-            name="occasion"
-            placeholder="What is the occasion?"
-            required
-          />
-        </div>
-
-        <div class="formGroup">
-          <label for="servings">Number of Servings <b>*</b></label>
-          <input
-            type="text"
-            id="servings"
-            name="servings"
-            placeholder="How many servings?"
-            required
-          />
-        </div>
-
-        <div class="formGroup">
-          <label for="dueDate">Due Date <b>*</b></label>
-          <input type="date" id="dueDate" name="dueDate" required />
-        </div>
-
-        <div class="formGroup">
-          <label for="flavour">Flavour <b>*</b></label>
-          <input
-            type="text"
-            id="flavour"
-            name="flavour"
-            placeholder="What flavour would you like?"
-            required
-          />
-        </div>
-
-        <div class="formGroup">
-          <label for="budget">Budget <b>*</b></label>
-          <input
-            type="text"
-            id="budget"
-            name="budget"
-            placeholder="What is your budget?"
-            required
-          />
-        </div>
-
-        <div class="formGroup">
-          <label for="message">Messages/Cake Toppers</label>
-          <input
-            type="text"
-            id="message"
-            name="message"
-            placeholder="Enter any messages"
-          />
-        </div>
-
-        <div class="formGroup">
-          <label for="description">Provide a Brief Description <b>*</b></label>
-          <textarea
-            id="description"
-            name="description"
-            rows="4"
-            placeholder="Please provide a brief description of what you are looking for"
-            required
-          ></textarea>
-        </div>
-
-        <div class="formGroup">
-          <label for="comments">Additional Comments or Notes</label>
-          <textarea
-            id="comments"
-            name="comments"
-            rows="4"
-            placeholder="Any additional comments or notes?"
-          ></textarea>
-        </div>
-
-        <!-- Might be paid -->
-        <!-- <div class="formGroup">
-          <label for="images">Upload Images</label>
-          <input
-            type="file"
-            id="images"
-            name="images"
-            accept="image/*"
-            multiple
-          />
-        </div> -->
-
-        <div class="submitButtonContainer">
-          <button type="submit" class="submitButton">Submit Inquiry</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- Footer -->
-    <div class="footer">
-      <!-- Footer content here -->
-    </div>
+    <script src="../../js/main.js"></script>
+    <script src="orderEmailController.js"></script>
   </body>
 </html>
